@@ -2,6 +2,8 @@
   "extends": [
     "config:base",
     ":separateMultipleMajorReleases",
-    ":separatePatchReleases"
+    ":separatePatchReleases",
+    // 注釈付きの*_VERSION環境変数を、各リポジトリの指定に従って更新する。
+    "customManagers:githubActionsVersions"
   ]
 }
