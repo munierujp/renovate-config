@@ -1,7 +1,10 @@
 {
   "extends": [
+    // 言語に依存しないRenovate公式の推奨設定を基本にする。
     "config:recommended",
+    // 複数のメジャー更新候補を、メジャーバージョンごとのPRに分ける。
     ":separateMultipleMajorReleases",
+    // パッチ更新をマイナー更新とは別のPRに分ける。
     ":separatePatchReleases",
     // Actionsの参照先をSHAで固定し、バージョンコメントと合わせて更新する。
     "helpers:pinGitHubActionDigests",
