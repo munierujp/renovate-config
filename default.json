@@ -3,6 +3,10 @@
     "config:base",
     ":separateMultipleMajorReleases",
     ":separatePatchReleases",
+    // Actionsの参照先をSHAで固定し、バージョンコメントと合わせて更新する。
+    "helpers:pinGitHubActionDigests",
+    // Dockerイメージもタグだけで参照せず、digestで内容を固定する。
+    "docker:pinDigests",
     // 注釈付きの*_VERSION環境変数を、各リポジトリの指定に従って更新する。
     "customManagers:githubActionsVersions"
   ]
