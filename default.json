@@ -1,6 +1,6 @@
 {
   "extends": [
-    "config:base",
+    "config:recommended",
     ":separateMultipleMajorReleases",
     ":separatePatchReleases",
     // Actionsの参照先をSHAで固定し、バージョンコメントと合わせて更新する。
