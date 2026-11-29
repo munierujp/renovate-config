@@ -12,5 +12,9 @@
     "docker:pinDigests",
     // 注釈付きの*_VERSION環境変数を、各リポジトリの指定に従って更新する。
     "customManagers:githubActionsVersions"
-  ]
+  ],
+  // 実験的機能を明示的に採用し、npm・pnpm・Yarnの待機設定を更新判定と同期する。
+  "npm": {
+    "minimumReleaseAgePackageManagerSync": true
+  }
 }

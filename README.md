@@ -46,3 +46,44 @@ env:
 バージョン変数の更新だけでは、外部スクリプトや配布物の内容固定・完全性検証は行いません。
 ActionsやDockerの形式で参照できる場合は、それぞれSHA・digestを固定して標準マネージャーで更新できます。
 利用側で`enabledManagers`を制限している場合、環境変数の管理には`custom.regex`も含めてください。
+
+## パッケージ公開後の待機設定との同期
+
+既定の共通設定では、`npm`マネージャーに対して`minimumReleaseAgePackageManagerSync`を有効にします。
+このマネージャーはnpm・pnpm・Yarnを扱います。CargoやPoetryなど、ほかのマネージャーでは有効にしません。
+この機能はRenovate公式で実験的とされており、今後仕様が変わる可能性があります。各パッケージマネージャーの設定を更新判定にも使う目的で採用します。
+
+共通の待機日数は指定しません。たとえばnpmでは、利用側の`.npmrc`に次のように記述します。
+
+```ini
+min-release-age=7
+```
+
+Renovateはこの日数を更新候補の判定にも使います。npm自身でこの設定を適用するにはnpm 11.10.0以降が必要です。
+Renovateが参照するのは、ロックファイルと同じディレクトリの`.npmrc`またはRenovateの`npmrc`設定で、親ディレクトリの`.npmrc`を探索するものではありません。
+pnpmは`pnpm-workspace.yaml`、Yarnは`.yarnrc.yml`など、それぞれの設定と対応バージョンに従います。
+パッケージマネージャーによって日数・分数などの単位や対応範囲が異なるため、[Renovate公式の連携仕様](https://docs.renovatebot.com/key-concepts/minimum-release-age/)を確認してください。
+
+Renovate側にも`minimumReleaseAge`を指定した場合、更新候補の判定ではパッケージマネージャーの設定との大きい方が適用されます。
+この共通設定は、パッケージマネージャー独自の既定値や利用側の待機設定を無効化しません。
+同期の有効化は待機の扱いだけでなく、ロックファイル更新に渡す設定やlock file maintenanceの動作にも影響します。
+npmのlock file maintenanceで`--before`の期限により`ETARGET`が発生した場合、同期有効時は制限を外して再試行せず、artifact errorとして報告されます。通常の依存更新まで一律に再試行を止めるものではありません。
+
+Renovateのセキュリティ更新は待機を省略しますが、npm等が自身の設定でインストールを拒否する場合は、利用側で緊急更新の例外手順を確認する必要があります。
+また、待機日数は安全性を保証するものではありません。
+
+利用側でこの同期を無効にする場合は、共通設定の参照に加えて次を指定します。
+
+```json
+{
+  "extends": [
+    "github>munierujp/renovate-config"
+  ],
+  "npm": {
+    "minimumReleaseAgePackageManagerSync": false
+  }
+}
+```
+
+無効化しても、npm等が自身で適用する待機設定は残ります。
+機能の状態と適用範囲は[公式の設定仕様](https://docs.renovatebot.com/configuration-options/#minimumreleaseagepackagemanagersync)で確認できます。
