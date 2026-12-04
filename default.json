@@ -1,19 +1,19 @@
 {
   "extends": [
-    // 言語に依存しないRenovate公式の推奨設定を基本にする。
+    // Use Renovate's language-agnostic recommended configuration as the base.
     "config:recommended",
-    // 複数のメジャー更新候補を、メジャーバージョンごとのPRに分ける。
+    // Open a separate PR for each available major version.
     ":separateMultipleMajorReleases",
-    // パッチ更新をマイナー更新とは別のPRに分ける。
+    // Open patch update PRs separately from minor update PRs.
     ":separatePatchReleases",
-    // Actionsの参照先をSHAで固定し、バージョンコメントと合わせて更新する。
+    // Pin GitHub Actions references to commit SHAs and update their version comments alongside them.
     "helpers:pinGitHubActionDigests",
-    // Dockerイメージもタグだけで参照せず、digestで内容を固定する。
+    // Pin Docker images to digests to fix the referenced image contents.
     "docker:pinDigests",
-    // 注釈付きの*_VERSION環境変数を、各リポジトリの指定に従って更新する。
+    // Update annotated *_VERSION environment variables according to each repository's configuration.
     "customManagers:githubActionsVersions"
   ],
-  // 実験的機能を明示的に採用し、npm・pnpm・Yarnの待機設定を更新判定と同期する。
+  // Enable experimental support to use npm, pnpm, and Yarn release-age settings when evaluating updates.
   "npm": {
     "minimumReleaseAgePackageManagerSync": true
   }
