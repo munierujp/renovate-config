@@ -12,12 +12,20 @@ Shareable Config Presets for Renovate
 }
 ```
 
+## 既定の更新方針
+
+既定の共通設定は、Renovate公式の[`config:best-practices`](https://docs.renovatebot.com/presets-config/#configbest-practices)を継承します。
+開発依存のバージョン固定、週次のロックファイルメンテナンス、Renovate設定の移行PR、長期間リリースのない依存の検出が有効になります。
+
 ## GitHub Actions・Dockerの固定と更新
 
-既定の共通設定には、Renovate公式の次のプリセットを含みます。
+`config:best-practices`には、次の固定用プリセットが含まれます。
 
 - [`helpers:pinGitHubActionDigests`](https://docs.renovatebot.com/presets-helpers/#helperspingithubactiondigests): リポジトリを参照するActions・再利用可能ワークフローを完全なコミットSHAで固定する更新を提案します。
 - [`docker:pinDigests`](https://docs.renovatebot.com/presets-docker/#dockerpindigests): Dockerイメージのdigest固定を提案します。適用範囲・例外は公式プリセットの仕様に従います。
+
+共通設定では、バージョン環境変数の更新用プリセットも追加しています。
+
 - [`customManagers:githubActionsVersions`](https://docs.renovatebot.com/presets-customManagers/#custommanagersgithubactionsversions): 注釈付きの`*_VERSION`環境変数を更新します。
 
 利用側で公式プリセットや独自の正規表現を重ねて指定する必要はありません。
@@ -53,7 +61,8 @@ ActionsやDockerの形式で参照できる場合は、それぞれSHA・digest�
 このマネージャーはnpm・pnpm・Yarnを扱います。CargoやPoetryなど、ほかのマネージャーでは有効にしません。
 この機能はRenovate公式で実験的とされており、今後仕様が変わる可能性があります。各パッケージマネージャーの設定を更新判定にも使う目的で採用します。
 
-共通の待機日数は指定しません。たとえばnpmでは、利用側の`.npmrc`に次のように記述します。
+`config:best-practices`に含まれる[`security:minimumReleaseAgeNpm`](https://docs.renovatebot.com/presets-security/#securityminimumreleaseagenpm)により、通常のnpmパッケージ更新では公開後3日の待機が適用されます。
+より長く待機させるには、たとえばnpmでは利用側の`.npmrc`に次のように記述します。
 
 ```ini
 min-release-age=7
@@ -85,5 +94,5 @@ Renovateのセキュリティ更新は待機を省略しますが、npm等が自
 }
 ```
 
-無効化しても、npm等が自身で適用する待機設定は残ります。
+同期を無効にしても、`config:best-practices`による3日の待機と、各パッケージマネージャーが自身で適用する待機設定は引き続き有効です。
 機能の状態と適用範囲は[公式の設定仕様](https://docs.renovatebot.com/configuration-options/#minimumreleaseagepackagemanagersync)で確認できます。
