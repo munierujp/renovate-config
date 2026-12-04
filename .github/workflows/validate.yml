@@ -6,7 +6,7 @@ on:
   push:
     branches:
       - master
-# 検証に不要な既定の書き込み権限を継承せず、checkout用の読み取りだけを許可する。
+# Grant only the read access checkout needs and avoid inheriting default write permissions.
 permissions:
   contents: read
 jobs:
