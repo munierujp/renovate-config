@@ -1,15 +1,11 @@
 {
   "extends": [
-    // Use Renovate's language-agnostic recommended configuration as the base.
-    "config:recommended",
+    // Use Renovate's best practices, including SHA pinning for GitHub Actions and digest pinning for Docker.
+    "config:best-practices",
     // Open a separate PR for each available major version.
     ":separateMultipleMajorReleases",
     // Open patch update PRs separately from minor update PRs.
     ":separatePatchReleases",
-    // Pin GitHub Actions references to commit SHAs and update their version comments alongside them.
-    "helpers:pinGitHubActionDigests",
-    // Pin Docker images to digests to fix the referenced image contents.
-    "docker:pinDigests",
     // Update annotated *_VERSION environment variables according to each repository's configuration.
     "customManagers:githubActionsVersions"
   ],
