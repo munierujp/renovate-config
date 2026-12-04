@@ -1,10 +1,10 @@
 # renovate-config
 
-Renovate の共通プリセットです。
+A shareable configuration preset for Renovate.
 
-## 使い方
+## Usage
 
-利用先の `renovate.json` に追加します。
+Add the following to your repository's `renovate.json`.
 
 ```json
 {
